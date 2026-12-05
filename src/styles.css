@@ -55,3 +55,9 @@ main { flex: 1; }
 .footer { margin-top: 32px; padding-top: 12px; border-top: 1px solid #dde5dd; font-size: .8rem; color: var(--muted); line-height: 1.5; }
 
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.badge-depends { background: #fff3e0; color: #8d5a00; border: 1.5px solid #f0c27a; }
+.option { margin-top: 12px; padding: 12px; border: 1px solid #e3e9e3; border-radius: 10px; background: #fbfcfb; }
+.option-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.option-label { font-weight: 700; }
+.arrow { color: var(--muted); }
+.option .rows { margin-top: 8px; }
