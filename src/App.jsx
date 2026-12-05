@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useCityData } from './useCityData.js';
 import { categoryInfo } from './categories.js';
 import { createSearch } from './search.js';
+import { labelInstructions } from './instructions.js';
 
 const MAX_RESULTS = 20;
 const WASTE_WIZARD_URL = 'https://www.toronto.ca/services-payments/recycling-organics-garbage/waste-wizard/';
@@ -105,6 +106,11 @@ export default function App() {
 function ResultCard({ item }) {
   const cat = categoryInfo(item.category);
   const [title, ...otherNames] = item.names;
+  const rows = labelInstructions(item);
+  const steps = rows.filter((r) => r.kind === 'condo' || r.kind === 'main');
+  const exceptions = rows.filter((r) => r.kind === 'exception');
+  const notes = rows.filter((r) => r.kind === 'note');
+
   return (
     <li className="card">
       <div className="card-head">
@@ -114,11 +120,53 @@ function ResultCard({ item }) {
         </span>
       </div>
       {otherNames.length > 0 && <p className="aka">Also: {otherNames.join(', ')}</p>}
-      <ul className="instructions">
-        {item.instructions.map((text, i) => (
-          <li key={i}>{text}</li>
-        ))}
-      </ul>
+
+      {steps.length > 0 && (
+        <ul className="rows">
+          {steps.map((r, i) => (
+            <Row key={i} row={r} />
+          ))}
+        </ul>
+      )}
+
+      {exceptions.length > 0 && (
+        <>
+          <p className="rows-title">⚠️ But some parts go elsewhere:</p>
+          <ul className="rows">
+            {exceptions.map((r, i) => (
+              <Row key={i} row={r} />
+            ))}
+          </ul>
+        </>
+      )}
+
+      {notes.length > 0 && (
+        <ul className="notes">
+          {notes.map((r, i) => (
+            <li key={i}>{r.text}</li>
+          ))}
+        </ul>
+      )}
+    </li>
+  );
+}
+
+function Row({ row }) {
+  if (row.kind === 'condo') {
+    return (
+      <li className="row">
+        <span className="tag tag-condo">🏢 Condo</span>
+        <span>{row.text}</span>
+      </li>
+    );
+  }
+  const dest = categoryInfo(row.destination);
+  return (
+    <li className="row">
+      <span className="tag" style={{ color: dest.color, borderColor: dest.color }}>
+        {dest.icon} {dest.short ?? dest.label}
+      </span>
+      <span>{row.text}</span>
     </li>
   );
 }
