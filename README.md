@@ -9,7 +9,7 @@ using the City of Toronto's Waste Wizard data.
 
 ## Run it on your computer
 
-Needs [Node.js](https://nodejs.org) 18 or newer.
+Needs [Node.js](https://nodejs.org) 18 or newer (20+ recommended).
 
 ```bash
 npm install
@@ -17,15 +17,16 @@ npm run fetch-data   # optional: download the latest city data
 npm run dev          # open the address it prints
 ```
 
-## Publish it (GitHub Pages, free)
+## Publish it (Cloudflare, free)
 
-1. Create a new repository on GitHub and push this folder to its `main` branch.
-2. In the repository, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. The workflow in `.github/workflows/deploy.yml` builds and publishes the site.
-   The address appears in **Settings → Pages** (e.g. `https://<account>.github.io/<repo>/`).
+1. In Cloudflare, go to **Workers & Pages → Create → Import a repository** and pick this repo.
+2. Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
+   (These settings are also in `wrangler.jsonc`.)
+3. Cloudflare rebuilds the site every time this repo changes.
 
-The workflow also runs every Monday to pull in any new city data, and can be
-run by hand from the **Actions** tab.
+Every Monday, the GitHub job in `.github/workflows/refresh-city-data.yml` checks for new
+City data and saves it to the repo if it changed, which makes Cloudflare republish the site.
+It can also be run by hand from the **Actions** tab.
 
 ## Files
 
@@ -34,5 +35,7 @@ run by hand from the **Actions** tab.
 | `scripts/fetch-city-data.mjs` | Downloads the city's data and saves a cleaned copy to `public/city-data.json` |
 | `public/city-data.json` | The saved city data (kept in the repo as a backup copy) |
 | `src/App.jsx` | The search page |
+| `src/search.js` | How search matches and ranks items |
+| `wrangler.jsonc` | Cloudflare deploy settings |
 | `src/categories.js` | Labels and colours for each bin/category |
 | `src/styles.css` | Styling |

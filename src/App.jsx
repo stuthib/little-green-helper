@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import Fuse from 'fuse.js';
 import { useCityData } from './useCityData.js';
 import { categoryInfo } from './categories.js';
+import { createSearch } from './search.js';
 
 const MAX_RESULTS = 20;
 const WASTE_WIZARD_URL = 'https://www.toronto.ca/services-payments/recycling-organics-garbage/waste-wizard/';
@@ -10,15 +10,8 @@ export default function App() {
   const { status, data } = useCityData();
   const [query, setQuery] = useState('');
 
-  // Fuzzy search, so typos like "matress" or "styrofome" still match.
-  const fuse = useMemo(() => {
-    if (!data) return null;
-    return new Fuse(data.items, {
-      keys: ['names'],
-      threshold: 0.35,
-      ignoreLocation: true,
-    });
-  }, [data]);
+  // Whole-word search first; typo matching only when nothing matches (see search.js).
+  const search = useMemo(() => (data ? createSearch(data.items) : null), [data]);
 
   const popular = useMemo(
     () => (data ? data.items.filter((i) => i.popular).slice(0, 12) : []),
@@ -26,10 +19,10 @@ export default function App() {
   );
 
   const trimmed = query.trim();
-  const results = useMemo(() => {
-    if (!fuse || trimmed.length < 2) return [];
-    return fuse.search(trimmed, { limit: MAX_RESULTS }).map((r) => r.item);
-  }, [fuse, trimmed]);
+  const { results, fuzzy } = useMemo(() => {
+    if (!search || trimmed.length < 2) return { results: [], fuzzy: false };
+    return search(trimmed, MAX_RESULTS);
+  }, [search, trimmed]);
 
   return (
     <div className="page">
@@ -83,11 +76,14 @@ export default function App() {
                 <a href={WASTE_WIZARD_URL}>City's Waste Wizard</a>.
               </p>
             ) : (
+              <>
+              {fuzzy && <p className="hint">No exact match for “{trimmed}”. Did you mean one of these?</p>}
               <ul className="results">
                 {results.map((item) => (
                   <ResultCard key={item.id} item={item} />
                 ))}
               </ul>
+              </>
             )}
           </section>
         )}
