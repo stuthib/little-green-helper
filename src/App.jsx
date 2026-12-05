@@ -34,8 +34,8 @@ export default function App() {
   return (
     <div className="page">
       <header className="header">
-        <h1>♻️ Where does it go?</h1>
-        <p>Type an item to see how to get rid of it in Toronto.</p>
+        <h1>♻️ Little Green Helper</h1>
+        <p>Where does it go? Type an item to see how to dispose of it in Toronto.</p>
       </header>
 
       <main>

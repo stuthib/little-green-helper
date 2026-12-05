@@ -1,4 +1,4 @@
-# Where Does It Go? – Green Team waste sorter
+# Little Green Helper ♻️
 
 A simple web app for residents: type an item and see how to dispose of it,
 using the City of Toronto's Waste Wizard data.
