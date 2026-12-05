@@ -17,8 +17,9 @@ main { flex: 1; }
 .header h1 { margin: 8px 0 4px; font-size: 1.8rem; color: var(--green); }
 .header p { margin: 0 0 16px; color: var(--muted); }
 
+.search-wrap { position: relative; }
 .search {
-  width: 100%; font-size: 1.15rem; padding: 14px 16px;
+  width: 100%; font-size: 1.15rem; padding: 14px 52px 14px 16px;
   border: 2px solid #c8d6c8; border-radius: 12px; background: #fff;
 }
 .search:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(46,125,50,.2); }
@@ -61,3 +62,11 @@ main { flex: 1; }
 .option-label { font-weight: 700; }
 .arrow { color: var(--muted); }
 .option .rows { margin-top: 8px; }
+.search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; } /* hide the browser's own ✕ */
+.clear {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  width: 36px; height: 36px; border: none; border-radius: 50%;
+  background: #e8efe8; color: #3d4a3d; font-size: 1rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.clear:hover, .clear:focus-visible { background: #d4e2d4; outline: none; }

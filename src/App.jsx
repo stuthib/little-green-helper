@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useCityData } from './useCityData.js';
 import { categoryInfo } from './categories.js';
 import { createSearch } from './search.js';
@@ -11,6 +11,12 @@ const WASTE_WIZARD_URL = 'https://www.toronto.ca/services-payments/recycling-org
 export default function App() {
   const { status, data } = useCityData();
   const [query, setQuery] = useState('');
+  const inputRef = useRef(null);
+
+  function clearSearch() {
+    setQuery('');
+    inputRef.current?.focus();
+  }
 
   // Whole-word search first; typo matching only when nothing matches (see search.js).
   const search = useMemo(() => (data ? createSearch(data.items) : null), [data]);
@@ -42,17 +48,28 @@ export default function App() {
         <label htmlFor="search" className="visually-hidden">
           Search for an item
         </label>
-        <input
-          id="search"
-          className="search"
-          type="search"
-          placeholder="e.g. coffee cup, batteries, pizza box"
-          autoComplete="off"
-          autoFocus
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          disabled={status !== 'ready'}
-        />
+        <div className="search-wrap">
+          <input
+            id="search"
+            ref={inputRef}
+            className="search"
+            type="search"
+            enterKeyHint="search"
+            placeholder="e.g. coffee cup, batteries, pizza box"
+            autoComplete="off"
+            autoFocus
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => e.key === 'Escape' && clearSearch()}
+            disabled={status !== 'ready'}
+          />
+          {/* Our own clear button: mobile browsers don't show the built-in one. */}
+          {query && (
+            <button type="button" className="clear" aria-label="Clear search" onClick={clearSearch}>
+              ✕
+            </button>
+          )}
+        </div>
 
         {status === 'loading' && <p className="hint">Loading the city guide…</p>}
         {status === 'error' && (
