@@ -1,0 +1,49 @@
+:root {
+  --green: #2e7d32;
+  --bg: #f4f7f4;
+  --text: #1f2a1f;
+  --muted: #5f6b5f;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--green); }
+
+.page { max-width: 640px; margin: 0 auto; padding: 16px; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+
+.header h1 { margin: 8px 0 4px; font-size: 1.8rem; color: var(--green); }
+.header p { margin: 0 0 16px; color: var(--muted); }
+
+.search {
+  width: 100%; font-size: 1.15rem; padding: 14px 16px;
+  border: 2px solid #c8d6c8; border-radius: 12px; background: #fff;
+}
+.search:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(46,125,50,.2); }
+
+.hint { color: var(--muted); margin-top: 16px; }
+.error { color: #c62828; }
+
+.section-title { font-size: 1rem; color: var(--muted); margin: 20px 0 8px; font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  border: 1px solid #c8d6c8; background: #fff; border-radius: 999px;
+  padding: 8px 14px; font-size: .95rem; cursor: pointer; color: var(--text);
+}
+.chip:hover { border-color: var(--green); }
+
+.results { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 12px; }
+.card { background: #fff; border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.card-head h3 { margin: 0; font-size: 1.1rem; }
+.card-head h3::first-letter { text-transform: uppercase; }
+.badge { color: #fff; font-size: .85rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.aka { margin: 6px 0 0; color: var(--muted); font-size: .9rem; }
+.instructions { margin: 10px 0 0; padding-left: 20px; line-height: 1.45; }
+.instructions li + li { margin-top: 4px; }
+
+.footer { margin-top: 32px; padding-top: 12px; border-top: 1px solid #dde5dd; font-size: .8rem; color: var(--muted); line-height: 1.5; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
